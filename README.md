@@ -1,6 +1,8 @@
 # 42Piscine
 
-42 Piscine（入学試験プール）で取り組んだ課題のアーカイブです。
+42 Piscine で取り組んだ課題を、手元で再実行して復習できます。
+課題の実装は `C/`・`Rush/`・`Shell/` にあり、復習用の修正を含みます。
+`compile/` と `tests/` はローカル練習用です。提出時点の内容や学校の採点結果は保証しません。
 
 ## ディレクトリ構成
 
@@ -19,6 +21,10 @@
 # 単体の課題を試す（main を含むファイルを一緒に渡す）
 bash compile/compile.sh C/C06/ex00/ft_print_program_name.c
 
+# -- の後ろは実行時の引数。まず出力順を予想し、ex01 と ex02 を比べる
+bash compile/compile.sh C/C06/ex01/ft_print_params.c -- "two words" -x
+bash compile/compile.sh C/C06/ex02/ft_rev_params.c -- "two words" -x
+
 # Rush00（rush00.c〜rush04.c のいずれか 1 つを選ぶ）
 cc -Wall -Wextra -Werror Rush/Rush00/ex00/main.c Rush/Rush00/ex00/ft_putchar.c Rush/Rush00/ex00/rush00.c
 
@@ -31,6 +37,8 @@ make -C Rush/Rush02/ex00
 cd Rush/Rush02/ex00 && ./rush-02 42
 ```
 
+実行には Bash、C コンパイラ、make が必要です。ヘルパーは起動したディレクトリで実行し、実行ファイルを一時領域に作ります。
+
 ## テスト
 
 ```sh
@@ -41,7 +49,7 @@ bash tests/run.sh
 
 1. `C/` 以下のすべての `.c` を `-Wall -Wextra -Werror` でコンパイル
 2. `tests/unit/` のユニットテストを AddressSanitizer / UndefinedBehaviorSanitizer 付きで実行
-3. `ft_print_combn` と Rush00〜02 の出力を期待値と比較
+3. `ft_print_combn`、C06 の引数処理と Rush00〜02 の出力を期待値と比較
 
 ユニットテストを追加するときは、`tests/unit/test_*.c` の 1 行目に
 `/* SOURCES: C/Cxx/exyy/foo.c ... */` の形式でリンクする課題ファイルを書きます。

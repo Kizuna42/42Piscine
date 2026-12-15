@@ -22,6 +22,8 @@ t_bool	is_integer(char *str)
 {
 	int	i;
 
+	if (!*str)
+		return (FALSE);
 	i = 0;
 	while (str[i])
 	{

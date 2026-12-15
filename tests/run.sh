@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 CC="${CC:-cc}"
 CFLAGS=(-Wall -Wextra -Werror)
 SAN=(-g -fsanitize=address,undefined -fno-sanitize-recover=all)
-WORK="$(mktemp -d)"
+WORK="$(mktemp -d "${TMPDIR:-/tmp}/piscine.XXXXXX")" || exit 1
 trap 'rm -rf "$WORK"' EXIT
 FAILED=0
 
@@ -82,6 +82,9 @@ else
 	fail "ft_print_combn (ビルド失敗)"
 fi
 
+expect_output "C06 arguments" $'two words\n-x' bash compile/compile.sh \
+	C/C06/ex01/ft_print_params.c -- "two words" "-x"
+
 expected_rush00=(
 	$'o---o\n|   |\n|   |\n|   |\no---o'
 	$'/***\\\n*   *\n*   *\n*   *\n\\***/'
@@ -111,13 +114,15 @@ else
 	fail "Rush01/5 (ビルド失敗)"
 fi
 
-rm -rf "$WORK/rush02" && cp -R Rush/Rush02/ex00 "$WORK/rush02"
-if make -s -C "$WORK/rush02" >/dev/null; then
+if cp -R Rush/Rush02/ex00 "$WORK/rush02-project" && make -s -B -C "$WORK/rush02-project" >/dev/null; then
 	(
-		cd "$WORK/rush02" || exit 1
+		cd "$WORK/rush02-project" || exit 1
+		FAILED=0
 		expect_output "Rush02 42" "forty two" ./rush-02 42
 		expect_output "Rush02 1000000" "one million" ./rush-02 1000000
+		expect_output "Rush02 empty" "Error" ./rush-02 ""
 		expect_output "Rush02 -1" "Error" ./rush-02 -1
+		exit "$FAILED"
 	) || FAILED=1
 else
 	fail "Rush02 (make 失敗)"
