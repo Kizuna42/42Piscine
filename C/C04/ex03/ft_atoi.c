@@ -30,10 +30,10 @@ int	ft_atoi(char *str)
 	}
 	while (str[i] >= '0' && str[i] <= '9')
 	{
-		num = num * 10 + (str[i] - '0');
+		num = num * 10 + neg * (str[i] - '0');
 		i++;
 	}
-	return (num * neg);
+	return (num);
 }
 
 // #include <stdio.h>
